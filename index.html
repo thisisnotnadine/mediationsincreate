@@ -36,18 +36,15 @@
       width: 150%;
       height: 150%;
       object-fit: contain;
-      /* smooth spinning */
       transition: transform 1.6s cubic-bezier(0.19, 1, 0.22, 1);
       transform-origin: 50% 50%;
       --spin: 0deg;
       --scale: 1;
       transform: scale(var(--scale)) rotate(var(--spin));
-      /* little blur while spinning (optional, looks more “shuffle-y”) */
       filter: drop-shadow(0 0  30px rgba(0,0,0,0.4));
       pointer-events: none;
     }
 
-    /* slight z layering if you want */
     .layer-1 { z-index: 3; }
     .layer-2 { z-index: 2; }
     .layer-3 { z-index: 1; }
@@ -83,7 +80,6 @@
 </head>
 <body>
   <div class="wheel-container">
-    <!-- Replace these src paths with your actual PNG/SVG layers -->
     <img src="layer1.png" class="layer layer-1" alt="Inner ring">
     <img src="layer2.png" class="layer layer-2" alt="Middle ring">
     <img src="layer3.png" class="layer layer-3" alt="Outer ring">
@@ -96,22 +92,17 @@
     const layers = Array.from(document.querySelectorAll('.layer'));
     const button = document.getElementById('shuffleButton');
 
-    // Set this so that text lines up again after spinning.
-    // e.g. 8 positions → 360 / 8 = 45; 12 positions → 360 / 12 = 30.
     const STEP = 45; // degrees per “slot”
 
-    // Keep track of current rotation per layer (so each spin adds extra turns)
     layers.forEach(layer => layer.dataset.rotation = '0');
 
     button.addEventListener('click', () => {
       layers.forEach((layer, index) => {
         const current = parseFloat(layer.dataset.rotation) || 0;
 
-        // How many full extra spins before we land on a slot
         const extraTurns = 2 + index;     // outer rings spin slightly longer
         const extraDegrees = extraTurns * 360;
 
-        // Choose a random slot (0..slots-1). Change 8 if your ring has a different # of positions.
         const slots = Math.round(360 / STEP);
         const randomSlot = Math.floor(Math.random() * slots);
 
